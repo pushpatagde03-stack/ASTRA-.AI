@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A user-scoped Astra AI conversation thread with active persona mode metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short display title of the conversation."
+        },
+        "modeId": {
+          "type": "string",
+          "enum": ["astral_core", "code_architect", "editorial_muse", "study_navigator"],
+          "description": "Active Astra AI persona mode identifier."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Preview snippet of the most recent message."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages in this thread."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the thread was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the thread was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "modeId", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual user or model turn inside an Astra AI conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Sender role in the conversation."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message text content."
+        },
+        "modeId": {
+          "type": "string",
+          "enum": ["astral_core", "code_architect", "editorial_muse", "study_navigator"],
+          "description": "Persona mode active when this message was authored."
+        },
+        "hasImage": {
+          "type": "boolean",
+          "description": "Whether the user prompt included an attached Photo Picker image."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the message was persisted (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "role", "text", "modeId", "hasImage", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User-owned Astra AI conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Immutable ordered messages belonging to a user's Astra AI conversation."
+    }
+  }
+}

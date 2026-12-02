@@ -1,0 +1,6 @@
+{
+  "name": "Astra AI",
+  "description": "Astra AI is a conversational and multimodal AI assistant with image generation, owned and created by Samyak Ashwin Shende.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
